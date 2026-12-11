@@ -1,0 +1,45 @@
+//------------------------------------------------------------------------------
+// EFECTOS VISUALES
+//------------------------------------------------------------------------------
+@mixin shadowed {
+    //box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+    box-shadow: rgba(0, 0, 0, 0.15) 2.4px 2.4px 3.2px;
+}
+//------------------------------------------------------------------------------
+@mixin bottom-shadowed {
+    box-shadow: rgba(17, 17, 26, 0.1) 0px 1px 0px;
+}
+//------------------------------------------------------------------------------
+@mixin animated-underline($color : #000, $delay : 225ms) {
+    &::before {
+        content: "";
+        position: absolute;
+        display: block;
+        width: 100%;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: $color;
+        transform: scaleX(0);
+        transform-origin: top left;
+        transition: transform $delay ease;
+    }
+    &:hover::before {
+        transform: scaleX(1);
+    }
+}
+//------------------------------------------------------------------------------
+@mixin left-dotted($color: orangered) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    &:before {
+        content: ' ';
+        display: inline-block;
+        height: 8px;
+        width: 8px;
+        border-radius: 50%;
+        background-color: $color;
+    }
+}
+//------------------------------------------------------------------------------

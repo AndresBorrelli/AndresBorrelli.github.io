@@ -1,0 +1,14 @@
+//------------------------------------------------------------------------------
+// Estilos para las etiquetas de skills
+//------------------------------------------------------------------------------
+.skill-tag {
+    font-family: var(--code-font-family);
+    font-weight: var(--thin-font-weight);
+    font-size: var(--xs-font-size);
+    color: var(--red-000);
+    background-color: var(--gray-h20);
+    border: 1px solid var(--gray-000);
+    border-radius: var(--sm-br);
+    padding: var(--xs-gap);
+}
+//------------------------------------------------------------------------------

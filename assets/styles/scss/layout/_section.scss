@@ -1,0 +1,53 @@
+//------------------------------------------------------------------------------
+// Estilos para todas las secciones
+//------------------------------------------------------------------------------
+@use './../abstracts/mixins/media-queries' as *;
+//------------------------------------------------------------------------------
+.main-section {
+    padding-top: var(--header-height); 
+    padding-right: var(--sm-gap);
+    padding-bottom: var(--md-gap);
+    padding-left: var(--sm-gap);
+    min-height: 100svh;
+    max-width: 100svw;
+    .section-header {
+        display: flex;
+        flex-flow: row wrap;
+        justify-content: space-between;
+        align-items: center;
+        .section-title {
+            font-family: var(--title-font-family);
+            font-weight: var(--bold-font-weight);
+            font-size: var(--xl-font-size);
+            color: var(--black-h20);
+            display: flex;
+            align-items: center;
+            gap: var(--sm-gap);
+            &:before {
+                content: ' ';
+                height: 1.4em;
+                width: 6px;
+                background-color: var(--red-000);
+                border-radius: 3px;
+            }
+        }
+        .section-kicker {
+            display: flex;
+            align-items: center;
+            font-family: var(--code-font-family);
+            font-weight: var(--thin-font-weight);
+            font-size: var(--lg-font-size);
+            padding: .25em;
+            color: var(--gray-l20);
+        }
+        .section-deck {
+            flex: 1 0 100%;
+            justify-self: end;
+            font-family: var(--code-font-family);
+            font-weight: var(--thin-font-weight);
+            font-size: var(--md-font-size);
+            color: var(--black-000);
+        }        
+    }
+}
+//------------------------------------------------------------------------------

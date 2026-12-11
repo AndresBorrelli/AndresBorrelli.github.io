@@ -1,0 +1,56 @@
+//------------------------------------------------------------------------------
+// Estilos generales para los formularios
+//------------------------------------------------------------------------------
+@use './../abstracts/mixins/media-queries' as *;
+@use './../abstracts/mixins/effects' as *;
+//------------------------------------------------------------------------------
+form {
+    max-width: 100%;
+    display: flex;
+    flex-flow: column wrap;
+    gap: var(--md-gap);
+    font-family: var(--content-font-family);
+    font-weight: var(--normal-font-weight);
+    font-size: var(--md-font-size);
+    color: var(--black-000);
+    .form-header {
+        font-family: var(--title-font-family);
+        font-weight: var(--bold-font-weight);
+        color: var(--black-h20);
+    }
+    .form-field {
+        display: flex;
+        flex-flow: column wrap; 
+        gap: var(--xs-gap);
+        .form-input {
+            padding: var(--sm-gap) var(--sm-gap);
+            outline: 0;
+            border: 1px solid var(--black-000);
+            border-radius: var(--xxs-br);
+            background-color: var(--white-000);
+            &::placeholder {
+                color: var(--gray-000);
+            }
+            &:hover, &:focus {
+                border: 1px solid var(--red-000);
+                background-color: var(--white-l20);
+            }
+        } 
+  
+    }
+    .form-buttons-group {
+        display: flex;
+        justify-content: space-between;
+        .form-button {
+            padding: var(--sm-gap) var(--md-gap);
+            outline: 0;
+            border: 0;
+            border-radius: var(--xxs-br);
+            font-weight: var(--bold-font-weight);
+            &:hover {
+                @include shadowed;
+            }
+        }
+    }
+}
+//------------------------------------------------------------------------------

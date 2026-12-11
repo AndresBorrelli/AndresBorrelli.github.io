@@ -1,0 +1,133 @@
+//------------------------------------------------------------------------------
+// Estilos para el footer de la página
+//------------------------------------------------------------------------------
+@use './../abstracts/mixins/media-queries' as *;
+//------------------------------------------------------------------------------
+.main-footer .brand-block {
+    //--------------------------------------------------
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    //--------------------------------------------------
+    .brand-name {
+        font-family: var(--title-font-family);
+        font-size: var(--lg-font-size);
+        font-weight: var(--bold-font-weight);
+        color: var(--white-h20);
+    }
+    .brand-title {
+        font-family: var(--default-font-family);
+        font-size: var(--sm-font-size);
+        font-weight: var(--normal-font-weight);
+        color: var(--lightblue-h20);
+    }
+}
+//------------------------------------------------------------------------------
+.main-footer {
+    background-color: var(--blue-l10);
+    color: var(--white-h10);
+    padding: var(--md-gap);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--md-gap);
+    .brand-block {
+        flex: 0 0 50%;
+        align-self: flex-start;
+    }
+    .footer-nav {
+        flex: 0 0 45%;
+        padding: 0 0 var(--md-gap) var(--md-gap);
+        span {
+            font-weight: var(--bold-font-weight);
+        }
+        .footer-nav-items {
+            display: flex;
+            flex-flow: column nowrap;
+            justify-content: space-evenly;
+            gap: var(--sm-gap);
+            padding-top: var(--md-gap); 
+        }
+    }
+    .footer-notes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--md-gap);
+        font-weight: var(--normal-font-weight);
+        font-size: var(--xs-font-size);
+        color: var(--base-color-100);
+        padding: 0 0 var(--md-gap) var(--md-gap);
+    }
+
+}
+//------------------------------------------------------------------------------
+@include mq('mobile-landscape', 'desktop', 'desktop-lg') {
+    .main-footer {
+        .footer-nav {
+            border-left: 2px solid var(--white-000);
+            border-right: 2px solid var(--white-000);
+        }
+    }
+}
+//------------------------------------------------------------------------------
+@include mq('mobile-landscape') {
+    .main-footer {
+        .brand-block {
+            flex: 0 0 30%;
+        }
+        .footer-nav {
+            flex: 0 0 30%;
+        }
+        .footer-notes {
+            flex: 0 0 30%;
+            border-left: 2px solid var(--base-color-200);
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+@include mq('desktop') {
+    .main-footer {
+        .brand-block {
+            flex: 0 0 30%;
+            .brand-name {
+                font-size: var(--xl-font-size);
+            }
+            .title-name {
+                font-size: var(--lg-font-size);
+            }            
+        }
+        .footer-nav {
+            flex: 0 0 30%;
+        }
+        .footer-notes {
+            flex: 0 0 30%;
+        }
+    }
+}
+//------------------------------------------------------------------------------
+// Desktop grandes
+//------------------------------------------------------------------------------
+@include mq('desktop-lg') {
+    .main-footer {
+        .brand-block {
+            flex: 0 0 30%;
+            .brand-name {
+                font-size: var(xxl-font-size);
+            }
+            .title-name {
+                font-size: var(xl-font-size);
+            }            
+        }
+        .footer-nav {
+            flex: 0 0 30%;
+        }
+        .footer-notes {
+            flex: 0 0 30%;
+        }
+    }
+}
+//------------------------------------------------------------------------------
+    

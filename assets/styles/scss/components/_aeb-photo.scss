@@ -1,0 +1,88 @@
+//------------------------------------------------------------------------------
+// Estilos y enmarcado de la foto de la home-section
+//------------------------------------------------------------------------------
+@use './../abstracts/mixins/effects' as *;
+//------------------------------------------------------------------------------
+.home-photo {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 3 / 4;
+    max-width: min(22rem, 72svh);
+    max-height: calc(100svh - var(--header-height));
+    margin: 0;
+    padding: .5rem;
+    background-color: var(--white-h20);
+    border: 1px solid var(--gray-000);
+    border-radius: 2px;
+    --f-size: .7rem;
+    @include shadowed;
+    .photo-caption {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2px 4px;
+        font-family: var(--code-font-family);
+        font-size: var(--f-size);
+        color: var(--black-l20);
+        text-transform: uppercase;
+        background-color: var(--gray-h20);
+        border-radius: var(--xxs-br);
+        span + span {
+            color: var(--red-000);
+        }
+    }
+    .photo-img-container {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+        .photo-img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 20%;
+            background: linear-gradient(180deg, var(--white-h20) 0%, var(--white-l20) 100%);
+        }
+        .photo-overlay-text {
+            position: absolute;
+            inset: auto 0 0 0;
+            font-size: var(--f-size);
+            padding: 0.25rem 0.5rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--black-h20);
+            span {
+                font-family: var(--code-font-family);
+                color: var(--white-000);
+                text-transform: uppercase;
+            }
+            span:nth-child(2) {
+                background-color: var(--red-000);
+                color: var(--white-h20);
+                padding: 2px 4px;
+                border-radius: var(--xxs-br);
+            }
+        }
+    }
+    .photo-bottom-text {
+        display: flex;
+        justify-content: center;
+        padding: 6px;
+        span {
+            padding: 2px 4px;
+            font-size: var(--f-size);
+            &:nth-child(1) {
+                background-color: var(--lightblue-h20);
+                border-radius: var(--xxs-br);
+                border: 1px solid var(--lightblue-l20);
+                color: var(--red-000);
+            }
+        }
+    }
+}
+//------------------------------------------------------------------------------

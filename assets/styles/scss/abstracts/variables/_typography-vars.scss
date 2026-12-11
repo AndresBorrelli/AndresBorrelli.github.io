@@ -1,0 +1,35 @@
+//------------------------------------------------------------------------------
+// TIPOGRAFÍA
+//------------------------------------------------------------------------------
+@use './../mixins/media-queries' as *;
+//------------------------------------------------------------------------------
+
+:root {
+
+    --content-font-family: 'Segoe UI', sans-serif, -apple-system, BlinkMacSystemFont, Roboto, 'Noto Sans';
+    --title-font-family: 'Trebuchet MS', Verdana, sans-serif, 'SF Pro Text', 'Noto Sans', Roboto;
+    --code-font-family: Consolas, ui-monospace, monospace, Monaco, Menlo;
+
+    // Tamaños de fuentes deafult
+
+    --xxxs-font-size: .4rem;
+    --xxs-font-size: .6rem;
+    --xs-font-size: .8rem;
+    --sm-font-size: .9rem;
+    --md-font-size: 1rem;
+    --lg-font-size: 1.2rem;
+    --xl-font-size: 2rem;
+    --xxl-font-size: 3rem;
+    --xxxl-font-size: 4rem;
+
+    // Peso
+
+    --thin-font-weight: 300;
+    --normal-font-weight: 400;
+    --bold-font-weight: 600;
+    --bolder-font-weight: 800;
+    --boldest-font-weight: 1000;
+
+}
+
+//------------------------------------------------------------------------------

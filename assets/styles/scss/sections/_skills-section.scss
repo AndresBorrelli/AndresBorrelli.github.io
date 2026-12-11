@@ -1,0 +1,106 @@
+//------------------------------------------------------------------------------
+// Estilos para sección Habilidades
+//------------------------------------------------------------------------------
+@use './../abstracts/mixins/media-queries' as *;
+@use './../abstracts/mixins/effects' as *;
+//------------------------------------------------------------------------------
+.skills-section {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: var(--md-gap);
+    background-color: var(--bg-color);
+    .section-content {
+        .cards-group {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--md-gap);
+            .card {
+                flex-shrink: 1;
+                display: flex;
+                flex-flow: column nowrap;
+                gap: var(--md-gap);
+                border-radius: var(--lg-br);
+                background-color: var(--white-h10);
+                border: 1px solid var(--gray-000);
+                padding: var(--sm-gap);
+                @include shadowed;
+                .card-title {
+                    font-family: var(--title-font-family);
+                    font-weight: var(--bold-font-weight);
+                    font-size: var(--lg-font-size);
+                    color: var(--blue-000);
+                }
+                .sub-cards-group {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    gap: var(--md-gap);
+                    
+                    .sub-card {
+                        display: flex;
+                        flex-flow: column nowrap;
+                        border: 1px solid var(--gray-000);
+                        border-radius: var(--lg-br);
+                        padding: var(--sm-gap);
+                        background-color: var(--bg-color);
+                        .sub-card-title {
+                            font-family: var(--title-font-family);
+                            font-size: var(--md-font-size);
+                            font-weight: var(--bold-font-weight);
+                            color: var(--blue-h10);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+//------------------------------------------------------------------------------
+// Mobile landscape
+//------------------------------------------------------------------------------
+@include mq('mobile-landscape') {
+    .skills-section {
+        .section-content {
+            .cards-group {
+                .card {
+                    .sub-cards-group {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+                }
+            }            
+        }
+    }
+}
+//------------------------------------------------------------------------------
+// Desktop pequeñas escaladas
+//------------------------------------------------------------------------------
+@include mq('desktop') {
+    .skills-section {
+        .section-content {
+            .cards-group {
+                .card {
+                    .sub-cards-group {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+                }
+            }            
+        }
+    }
+}
+//------------------------------------------------------------------------------
+// Desktop grandes
+//------------------------------------------------------------------------------
+@include mq('desktop-lg') {
+    .skills-section {
+        .section-content {
+            .cards-group {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                .card {
+                    .sub-cards-group {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+                }
+            }            
+        }
+    }
+}
+//------------------------------------------------------------------------------

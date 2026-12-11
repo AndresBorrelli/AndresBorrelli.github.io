@@ -1,0 +1,44 @@
+//------------------------------------------------------------------------------
+// MEDIA QUERIES
+//------------------------------------------------------------------------------
+//------------------------------------------------------------------------------
+@use 'sass:list';
+@use 'sass:map';
+//------------------------------------------------------------------------------
+// Umbrales (w = width, h = height)
+
+$mobile-landscape-h-max: 500px;
+$desktop-w-min: 48rem;
+$desktop-w-max: 80rem;
+$desktop-h-min: 500px;
+$desktop-lg-w-min: calc(#{$desktop-w-max} + 0.001rem);
+//------------------------------------------------------------------------------
+// Definición de los mq
+
+$mq-conditions: (
+  'mobile-landscape': '(orientation: landscape) and (max-height: #{$mobile-landscape-h-max}) and (pointer: coarse)',
+  'desktop': '(min-width: #{$desktop-w-min}) and (max-width: #{$desktop-w-max}) and (min-height: #{$desktop-h-min}) and (not (pointer: coarse))',
+  'desktop-lg': '(min-width: #{$desktop-lg-w-min})',
+);
+//------------------------------------------------------------------------------
+// MIXIN
+
+@mixin mq($viewports...) {
+  @if list.length($viewports) == 0 {
+    @error 'mq() requiere al menos un viewport.';
+  }
+
+  $parts: ();
+
+  @each $vp in $viewports {
+    @if not map.has-key($mq-conditions, $vp) {
+      @error 'Viewport desconocido en mq(): "#{$vp}". Disponibles: #{map.keys($mq-conditions)}.';
+    }
+    $parts: list.append($parts, map.get($mq-conditions, $vp), $separator: comma);
+  }
+
+  @media #{$parts} {
+    @content;
+  }
+}
+//------------------------------------------------------------------------------

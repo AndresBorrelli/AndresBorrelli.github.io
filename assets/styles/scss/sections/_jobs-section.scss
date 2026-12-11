@@ -1,0 +1,142 @@
+//------------------------------------------------------------------------------
+// Estilos para sección Trayectoria Profesional
+//------------------------------------------------------------------------------
+@use './../abstracts/mixins/media-queries' as *;
+@use './../abstracts/mixins/effects' as *;
+//------------------------------------------------------------------------------
+.jobs-section {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: var(--md-gap);
+    background-color: var(--lightblue-h20);
+    .section-content {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--md-gap);
+        .job-card {
+            display: flex;
+            flex-flow: column nowrap;
+            justify-content: space-between;
+            gap: var(--md-gap);
+            background-color: var(--bg-color);
+            border-radius: var(--md-br);
+            padding: var(--sm-gap);
+            @include shadowed;
+            .job-header {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+                .job-title {
+                    order: 4;
+                    flex: 1 0 100%;
+                    font-family: var(--title-font-family);
+                    font-size: var(--lg-font-size);
+                    font-weight: var(--bold-font-weight);
+                    color: var(--blue-000);                    
+                }
+                .job-employer {
+                    order: 3;
+                    flex: 1 0 100%;
+                    font-family: var(--title-font-family);
+                    font-size: var(--lg-font-size);
+                    font-weight: var(--bold-font-weight);
+                    color: var(--blue-l10);
+                }
+                .job-location {
+                    order: 2;
+                }
+                .job-period {
+                    order: 1;
+                    background-color: var(--red-000);
+                    font-family: var(--title-font-family);
+                    font-size: var(--md-font-size);
+                    font-weight: var(--bold-font-weight);
+                    color: var(--white-l10);
+                    padding: var(--xs-gap);
+                    border-radius: var(--xxs-br);
+                }
+            }
+            .job-sub-cards {
+                flex-grow: 1;
+
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: var(--md-gap);
+                .job-sub-card {
+                    display: flex;
+                    flex-flow: column nowrap;
+                    gap: var(--sm-gap);
+                    border-radius: var(--lg-br);
+                    background-color: var(--white-h10);
+                    border: 1px solid var(--gray-000);
+                    padding: var(--sm-gap);
+                    .job-sub-card-title {
+                        font-family: var(--title-font-family);
+                        font-weight: var(--bold-font-weight);
+                        font-size: var(--md-font-size);
+                        color: var(--black-h20);
+                    }
+                    p {
+                        font-family: var(--content-font-family);
+                        font-weight: var(--normal-font-weight);
+                        font-size: var(--md-font-size);
+                        color: var(--black-000); 
+                    }
+                }
+            }
+            .skill-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: var(--sm-gap);
+            }
+        }
+    }
+}
+//------------------------------------------------------------------------------
+// Mobile landscape
+//------------------------------------------------------------------------------
+@include mq('mobile-landscape') {
+    .jobs-section {
+        .section-content {
+            .job-card {
+                .job-sub-cards {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+            }  
+        }
+    }
+}
+//------------------------------------------------------------------------------
+// Desktop pequeñas escaladas
+//------------------------------------------------------------------------------
+@include mq('desktop') {
+    .jobs-section {
+        .section-content {
+            .job-card {
+                .job-sub-cards {
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                }
+            }  
+        }
+    }
+}
+//------------------------------------------------------------------------------
+// Desktop grandes
+//------------------------------------------------------------------------------
+@include mq('desktop-lg') {
+    .jobs-section {
+        .section-content {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            .job-card {
+                .job-sub-cards {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    .job-sub-card {
+                        flex-grow: 1;
+                    }
+                }
+            }  
+        }
+    }
+}
+//------------------------------------------------------------------------------

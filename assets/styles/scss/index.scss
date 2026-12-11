@@ -1,0 +1,27 @@
+//------------------------------------------------------------------------------
+// UNICAMENTE INCLUSION DE LOS ARCHIVOS DE ESTILOS .SCSS
+//------------------------------------------------------------------------------
+@use './abstracts/variables/typography-vars';
+@use './abstracts/variables/dimension-vars';
+@use './abstracts/variables/color-vars';
+//------------------------------------------------------------------------------
+@use './base/css-resets';
+@use './base/site-resets';
+//------------------------------------------------------------------------------
+@use './components/buttons';
+@use './components/forms';
+@use './components/media-display';
+@use './components/skill-tag';
+//------------------------------------------------------------------------------
+@use './layout/header';
+@use './layout/section';
+@use './layout/footer';
+//------------------------------------------------------------------------------
+@use './sections/home-section';
+@use './sections/about-section';
+@use './sections/skills-section';
+@use './sections/jobs-section';
+@use './sections/contact-section';
+//------------------------------------------------------------------------------
+
+

@@ -1,0 +1,109 @@
+//------------------------------------------------------------------------------
+// Estilos para sección Sobre Mí
+//------------------------------------------------------------------------------
+@use './../abstracts/mixins/media-queries' as *;
+@use './../abstracts/mixins/effects' as *;
+//------------------------------------------------------------------------------
+.about-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--md-gap);
+    background-color: var(--lightblue-h20);
+    border: 1px solid var(--lightblue-000);
+    .section-content {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--md-gap);
+        .section-paragraph {
+            border: 1px solid var(--lightblue-000);
+            border-radius: var(--lg-br);
+            background-color: var(--bg-color);
+            padding: var(--sm-gap);
+            @include shadowed; 
+        }
+        .cards-group {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--md-gap);
+            .card {
+                flex-shrink: 1;
+                display: flex;
+                flex-flow: column nowrap;
+                gap: var(--sm-gap);
+                border: 1px solid var(--lightblue-000);
+                border-radius: var(--lg-br);
+                background-color: var(--bg-color);
+                padding: var(--sm-gap);
+                @include shadowed;                 
+                .card-title {
+                    font-family: var(--title-font-family);
+                    font-weight: var(--bold-font-weight);
+                    font-size: var(--lg-font-size);
+                    color: var(--blue-000);
+                }
+                .card-content {
+                    flex-grow: 1;
+                    font-family: var(--content-font-family);
+                    font-size: var(--md-font-size);
+                    font-weight: var(--normal-font-weight);
+                    color: var(--black-000); 
+                }                
+                .card-footer {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: var(--sm-gap);
+                    span {
+                        font-family: var(--code-font-family);
+                        font-weight: var(--thin-font-weight);
+                        font-size: var(--xs-font-size);
+                        color: var(--red-000);
+                        background-color: var(--gray-h20);
+                        border: 1px solid var(--gray-000);
+                        border-radius: var(--sm-br);
+                        padding: var(--xs-gap);
+                    }
+                }
+            }
+        }        
+    }
+}
+//------------------------------------------------------------------------------
+// Mobile landscape
+//------------------------------------------------------------------------------
+@include mq('mobile-landscape') {
+    .about-section {
+        .section-content {
+            .cards-group {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }            
+        }
+    }
+}
+//------------------------------------------------------------------------------
+// Desktop pequeñas escaladas
+//------------------------------------------------------------------------------
+@include mq('desktop') {
+    .about-section {
+        .section-content {
+            .cards-group {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+    }
+}
+//------------------------------------------------------------------------------
+// Desktop grandes
+//------------------------------------------------------------------------------
+@include mq('desktop-lg') {
+    .about-section {
+        .section-content {
+            .cards-group {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+    }
+}
+//------------------------------------------------------------------------------
