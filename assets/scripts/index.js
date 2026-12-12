@@ -39,9 +39,9 @@ window.addEventListener('load', function (e) {
 
     setLangToggleEvents();
 
-    //setMenuButtonEvents();
-
     setNavButtonEvents();
+
+    setMailCopyButtonEvents();
 });
 //------------------------------------------------------------------------------
 function sectionsObserver() {
@@ -126,46 +126,75 @@ function setNavButtonEvents() {
 
 }
 //------------------------------------------------------------------------------
-function setMenuButtonEvents() {
+function setMailCopyButtonEvents(textToCopy) {
 
-  const MenuOpenButton = document.getElementById('menu_open_button');
-  const MenuCloseButton = document.getElementById('menu_close_button');
-
-  const menu = document.getElementById('main_nav');
-
-  if (!MenuOpenButton || !menu) return;
-
-  const closeMenu = () => {
-    menu.classList.remove('open');
-    MenuOpenButton.classList.remove('open');
-  };
-
-  document.addEventListener('click', (event) => {
-
-    const clickedButton = event.target.closest?.('#menu_open_button');
+    var copyButton = document.getElementById('eMailCopy_button');
     
-    if (clickedButton) {
-      menu.classList.toggle('open');
-      MenuOpenButton.classList.toggle('open');
-      return;
+    if (copyButton) {
+        copyButton.addEventListener('click', (e) => {
+            copyToClipboard('andresborrelli@gmail.com');
+        });
     }
+}
+//------------------------------------------------------------------------------
+/**
+ * Copia un texto al portapapeles usando Clipboard API con fallback a execCommand.
+ * @param {string} text
+ * @returns {Promise<boolean>}
+ */
+async function copyToClipboard(text) {
+  if (typeof text !== 'string' || text.length === 0) {
+    return false;
+  }
 
-    const clickedInsideMenu = event.target.closest?.('#nav_items');
-
-    if (clickedInsideMenu) {
-      const clickedItem = event.target.closest?.('#nav_items a, #nav_items button');
-      if (!clickedItem) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Continúa hacia el fallback si el navegador deniega permisos o falla
     }
+  }
 
-    closeMenu();
-  });
+  return fallbackCopyText(text);
+}
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
-    if (!menu.classList.contains('open')) return;
-    closeMenu();
-    MenuOpenButton.focus();
-  });
+/**
+ * Fallback para contextos sin Clipboard API o permisos restringidos.
+ * @param {string} text
+ * @returns {boolean}
+ */
+function fallbackCopyText(text) {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.top = '-9999px';
+  textarea.style.left = '-9999px';
 
+  document.body.appendChild(textarea);
+
+  const selection = document.getSelection();
+  const savedRange = selection && selection.rangeCount > 0
+    ? selection.getRangeAt(0)
+    : null;
+
+  textarea.select();
+  textarea.setSelectionRange(0, textarea.value.length);
+
+  let copied = false;
+  try {
+    copied = document.execCommand('copy');
+  } catch {
+    copied = false;
+  } finally {
+    document.body.removeChild(textarea);
+    if (savedRange && selection) {
+      selection.removeAllRanges();
+      selection.addRange(savedRange);
+    }
+  }
+
+  return copied;
 }
 //------------------------------------------------------------------------------

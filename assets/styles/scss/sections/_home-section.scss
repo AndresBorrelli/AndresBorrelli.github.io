@@ -103,20 +103,19 @@
             justify-self: center;
         }
         .home-name-title,
-        .home-intro,
-        .home-actions {
-            grid-column: 2;
-            justify-self: center;
-            //width: min(100%, 42rem);
-        }
-        .home-name-title,
         .home-intro {
+            grid-column: 2;
+            /* stretch (no center): el bloque ocupa todo el ancho de la columna para
+               que el borde izquierdo no dependa del largo del texto (ES vs EN). */
+            justify-self: stretch;
             text-align: left;
         }
         .home-intro {
             max-width: 100%;
         }
         .home-actions {
+            grid-column: 2;
+            justify-self: center;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-around;
