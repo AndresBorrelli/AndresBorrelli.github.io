@@ -20,8 +20,9 @@
 }
 
 :root {
-  --body-max-width: 100rem;
+  --body-max-width: 80rem;
   --header-height: 3rem;
+  --xxs-gap: .15rem;
   --xs-gap: .25rem;
   --sm-gap: .5rem;
   --md-gap: 1rem;
@@ -497,7 +498,7 @@ form .form-buttons-group .form-button:hover {
 
 .main-header .lang-toggle-button {
   background-color: var(--gray-000);
-  height: 1.8rem;
+  height: 1.6rem;
   padding: 2px;
   display: flex;
   flex-wrap: nowrap;
@@ -636,7 +637,7 @@ form .form-buttons-group .form-button:hover {
     align-items: flex-start;
   }
 }
-@media (min-width: 48rem) and (max-width: 80rem) and (min-height: 500px) and (not (pointer: coarse)) {
+@media (min-width: 48rem) and (max-width: 80rem) and (min-height: 500px) and (not (pointer: coarse)), (min-width: calc(80rem + 0.001rem)) {
   .main-header {
     flex-wrap: nowrap;
   }
@@ -1085,11 +1086,14 @@ form .form-buttons-group .form-button:hover {
   .home-section .section-content .home-intro p {
     font-size: 1.75rem;
   }
+  .home-section .section-content .home-actions {
+    gap: var(--xl-gap);
+  }
   .home-section .section-content .home-actions .in-button {
     font-size: 2rem;
   }
   .home-section .section-content .home-actions .cv-button {
-    font-size: 1.8rem;
+    font-size: 1.4rem;
   }
   .home-section .section-content .home-actions .cv-button:hover {
     box-shadow: rgba(0, 0, 0, 0.15) 2.4px 2.4px 3.2px;
@@ -1296,7 +1300,7 @@ form .form-buttons-group .form-button:hover {
   font-size: var(--md-font-size);
   font-weight: var(--bold-font-weight);
   color: var(--white-l10);
-  padding: var(--xs-gap);
+  padding: var(--xxs-gap) var(--xs-gap);
   border-radius: var(--xxs-br);
 }
 .jobs-section .section-content .job-card .job-sub-cards {
@@ -1515,6 +1519,8 @@ form .form-buttons-group .form-button:hover {
   display: flex;
   flex-flow: column nowrap;
   gap: var(--lg-gap);
+  min-height: 0;
+  padding-bottom: var(--xl-gap);
 }
 .contact-section .section-content {
   width: 100%;

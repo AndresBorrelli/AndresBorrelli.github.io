@@ -50,7 +50,7 @@
 //------------------------------------------------------------------------------
 .main-header .lang-toggle-button {
     background-color: var(--gray-000);
-    height: 1.8rem;
+    height: 1.6rem;
     padding: 2px;
     display: flex;
     flex-wrap: nowrap;
@@ -201,7 +201,7 @@
     }
 }
 //------------------------------------------------------------------------------
-@include mq('desktop') {
+@include mq('desktop', 'desktop-lg') {
     .main-header {
         flex-wrap: nowrap;
         .brand-block {

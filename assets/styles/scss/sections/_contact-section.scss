@@ -3,6 +3,7 @@
 //------------------------------------------------------------------------------
 @use './../abstracts/mixins/effects' as *;
 @use './../abstracts/mixins/media-queries' as *;
+
 //------------------------------------------------------------------------------
 .contact-location {
     display: grid;
@@ -148,42 +149,45 @@
         color: var(--black-000);
         text-transform: uppercase;
     }
+
     a {
-display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
-  color: var(--blue-000);
-  text-decoration: none;
-  transition: color 225ms ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25em;
+        color: var(--blue-000);
+        text-decoration: none;
+        transition: color 225ms ease;
 
-  &:hover {
-    color: var(--blue-h20);
-  }
+        &:hover {
+            color: var(--blue-h20);
+        }
 
-  &::after {
-    content: "";
-    flex-shrink: 0;
-    width: 0.95em;
-    height: 0.95em;
-    background-color: currentColor;
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-  }
+        &::after {
+            content: "";
+            flex-shrink: 0;
+            width: 0.95em;
+            height: 0.95em;
+            background-color: currentColor;
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+        }
 
-  &::after {
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3m-2 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7Z'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3m-2 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7Z'/%3E%3C/svg%3E");
-  }        
+        &::after {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3m-2 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7Z'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3m-2 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7Z'/%3E%3C/svg%3E");
+        }
     }
 }
+
 //------------------------------------------------------------------------------
 .contact-section {
     display: flex;
     flex-flow: column nowrap;
     gap: var(--lg-gap);
-
+    min-height: 0;
+    padding-bottom: var(--xl-gap);
     .section-content {
         width: 100%;
         max-width: 100%;
@@ -223,6 +227,7 @@ display: inline-flex;
         }
     }
 }
+
 //------------------------------------------------------------------------------
 // Desktop pequeñas escaladas
 //------------------------------------------------------------------------------
@@ -233,6 +238,7 @@ display: inline-flex;
         }
     }
 }
+
 //------------------------------------------------------------------------------
 // Desktop grandes
 //------------------------------------------------------------------------------
@@ -243,4 +249,5 @@ display: inline-flex;
         }
     }
 }
+
 //------------------------------------------------------------------------------

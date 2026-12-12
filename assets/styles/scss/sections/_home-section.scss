@@ -200,11 +200,12 @@
                 }
             }
             .home-actions {
+                gap: var(--xl-gap);
                 .in-button {
                     font-size: 2rem;
                 }
                 .cv-button {
-                    font-size: 1.8rem;
+                    font-size: 1.4rem;
                     &:hover {
                         @include shadowed;
                     }
