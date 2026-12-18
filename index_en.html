@@ -14,9 +14,6 @@
     <link rel="alternate" hreflang="en" href="https://andresborrelli.github.io/index_en.html" />
     <link rel="alternate" hreflang="x-default" href="https://andresborrelli.github.io/" />
 
-    <script defer src="./assets/scripts/index.js"></script>
-    <script defer src="./assets/scripts/validate_contact_form.js"></script>
-
     <link rel="stylesheet" href="./assets/styles/css/index.css">
 
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/favicon/apple-touch-icon.png">
@@ -43,6 +40,30 @@
             "knowsAbout": ["Software Architecture and Development", "Digital Banking", "SOA", "Microservices"]
         }
     </script>
+    <script>
+
+        const RULES = {
+            nameMin: 2,
+            nameMax: 64,
+            emailMax: 150,
+            messageMin: 5,
+            messageMax: 512,
+        };
+
+        const MAIL_MSGS = {
+            nameInvalid: `Please enter your name (between ${RULES.nameMin} and ${RULES.nameMax} characters).`,
+            eMailInvalid: `Please enter an email address no longer than ${RULES.emailMax} characters.`,
+            msgInvalid: `The message must be between ${RULES.messageMin} and ${RULES.messageMax} characters.`,
+            eMailSent: 'Your message has been sent successfully.',
+            eMailSending: 'Sending...',
+            eMailFail: 'Could not send the message. Please try again.',
+            eMailConnError: 'Connection error while sending the message.'
+        };
+    </script>
+
+    <script defer src="./assets/scripts/index.js"></script>
+    <script defer src="./assets/scripts/mailHelpers.js"></script>
+
 </head>
 <!-- ----------------------------------------------------------------------- -->
 
@@ -55,7 +76,8 @@
         </a>
         <div class="header-gap"></div>
         <div class="lang-toggle-button">
-            <a href="./index.html" id="lang_toggle" aria-label="Switch to spanish version" title="Spanish version">ES</a>
+            <a href="./index.html" id="lang_toggle" aria-label="Switch to spanish version"
+                title="Spanish version">ES</a>
             <span>EN</span>
         </div>
         <input type="checkbox" id="nav_button_check" class="nav-button-check" aria-hidden="true" />
@@ -617,36 +639,41 @@
                 <div class="section-kicker">04 // COMMUNICATION</div>
             </div>
             <div class="section-content">
+                <!-- ------------------------------------------------------- -->
                 <form id="contact_form" action="https://formspree.io/f/xdkddqby" class="main-form contact-form"
-                    method="POST">
+                    method="POST" novalidate>
                     <p class="form-header">Leave me your message or inquiry using this form and I will get back to you
                         shortly</p>
                     <div class="form-field">
                         <label class="form-label" for="name">Your name:</label>
-                        <input id="name" name="name" required aria-required="true" pattern="^[A-Za-zÀ-ÿ\s]{2,64}$"
-                            title="Name must be between 2 and 64 characters long and contain only letters."
-                            placeholder="Your name" class="form-input" type="text" maxlength="64" />
+                        <input id="name" name="name" aria-required="true" placeholder="John Doe" class="form-input"
+                            type="text" maxlength="64" />
                     </div>
                     <div class="form-field">
-                        <label class="form-label" for="email">Your email address</label>
-                        <input type="email" id="email" name="email" required aria-required="true"
-                            placeholder="Your email address" class="form-input" title="Enter a valid email address." />
+                        <label class="form-label" for="eMail">Your eMail address:</label>
+                        <input type="email" id="eMail" name="eMail" aria-required="true"
+                            placeholder="johndow@anydom.com" class="form-input" maxlength="150" />
                     </div>
                     <div class="form-field">
-                        <label class="form-label" for="message">Your message</label>
-                        <textarea id="message" name="message" class="form-input form-textarea" required
-                            aria-required="true" placeholder="Your message or inquiry (up to 512 characters)"
-                            maxlength="512"></textarea>
+                        <label class="form-label" for="message">Your message or inquiry</label>
+                        <textarea id="message" name="message" class="form-input form-textarea" aria-required="true"
+                            placeholder="Your message or inquiry (up to 512 chars)" maxlength="512"></textarea>
                     </div>
                     <div class="form-buttons-group">
-                        <button class="form-button send" type="submit" aria-label="Send contact message">
+                        <button id="submit_button" class="form-button send" type="submit"
+                            aria-label="Send contact form">
                             Send
                         </button>
-                        <button class="form-button reset" type="reset" aria-label="Clear form">
+                        <button id="reset_button" class="form-button reset" type="reset" aria-label="Clear contact form">
                             Clear
                         </button>
                     </div>
+                    <div id="status_panel" class="form-status-panel">
+                    </div>
+                    <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off"
+                        style="display:none">
                 </form>
+                <!-- ------------------------------------------------------- -->                
                 <div class="contact-deck">
                     <div class="contact-info">
                         <div class="contact-location">
