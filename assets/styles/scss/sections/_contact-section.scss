@@ -10,7 +10,6 @@
     grid-template-rows: auto minmax(0, 1fr);
     grid-template-columns: auto minmax(0, 1fr);
     gap: var(--xs-gap);
-
     .location-icon {
         grid-row-start: 1;
         grid-column-start: 1;
@@ -180,7 +179,8 @@
         }
     }
 }
-
+//------------------------------------------------------------------------------
+// Mobile (first)
 //------------------------------------------------------------------------------
 .contact-section {
     display: flex;
@@ -194,13 +194,11 @@
         display: grid;
         grid-template-columns: 1fr;
         gap: var(--md-gap);
-
         .contact-form {
             padding: var(--md-gap);
             border: 1px solid var(--gray-000);
             border-radius: var(--md-br);
             @include shadowed;
-
             .form-button {
                 &.send {
                     background-color: var(--blue-000);
@@ -218,7 +216,6 @@
             display: flex;
             flex-flow: column nowrap;
             gap: var(--lg-gap);
-
             .contact-info {
                 display: flex;
                 flex-flow: column nowrap;
@@ -238,7 +235,6 @@
         }
     }
 }
-
 //------------------------------------------------------------------------------
 // Desktop grandes
 //------------------------------------------------------------------------------
@@ -249,5 +245,4 @@
         }
     }
 }
-
 //------------------------------------------------------------------------------
