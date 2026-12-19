@@ -3,18 +3,32 @@
 //------------------------------------------------------------------------------
 
 var contactForm, nameInput, eMailInput, messageInput, gotchaInput,
-    statusPanel, submitButton, resetButton;
+    statusPanel, msgDialog, msgDialogContent, submitButton, resetButton;
 
 //------------------------------------------------------------------------------
 function appendContactFormMessage(message) {
 
-    statusPanel.innerHTML += `<p class="form-status-message">${message}</p>`;
+    msgDialogContent.innerHTML  += `<p class="form-status-message">${message}</p>`;
 
 }
 //------------------------------------------------------------------------------
 function clearContactFormMessages() {
 
-    statusPanel.innerHTML = '';
+    msgDialogContent.innerHTML = '';
+}
+//------------------------------------------------------------------------------
+function showDialog(closeAfterMs) {
+
+    msgDialog.setAttribute("closedby", "any");
+    msgDialog.showModal();
+
+    if (closeAfterMs) {
+        setTimeout(() => {
+            msgDialog.close();
+        }, 
+        closeAfterMs);
+    }
+
 }
 //------------------------------------------------------------------------------
 function isValidEmail(value) {
@@ -69,7 +83,8 @@ window.addEventListener('load', (e) => {
     eMailInput = document.getElementById('eMail');
     messageInput = document.getElementById('message');
     gotchaInput = document.getElementById('_gotcha');
-    statusPanel = document.getElementById('status_panel');
+    msgDialog = document.getElementById('msg_dialog');
+    msgDialogContent = document.getElementById('msg_dialog_content');
     submitButton = document.getElementById('submit_button');
     resetButton = document.getElementById('reset_button');
 
@@ -83,15 +98,24 @@ window.addEventListener('load', (e) => {
             contactForm.submit();
             submitButton.disabled = false;
             resetButton.disabled = false;
+            showDialog(1000);
         }
         else {
+            showDialog();
             validation.focusOn.focus();
         }
-        statusPanel.classList.add('visible');
+        
+        
     });
 
     contactForm.addEventListener('reset', (e) => {
         clearContactFormMessages();
+    });
+
+    var msgDialogCLoseButton = document.getElementById('msg_dialog_close_btn');
+
+    msgDialogCLoseButton.addEventListener('click', (e) => {
+        msgDialog.close('cancel');
     });
 
 });

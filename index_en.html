@@ -52,7 +52,7 @@
 
         const MAIL_MSGS = {
             nameInvalid: `Please enter your name (between ${RULES.nameMin} and ${RULES.nameMax} characters).`,
-            eMailInvalid: `Please enter an email address no longer than ${RULES.emailMax} characters.`,
+            eMailInvalid: `Please enter a valid email address no longer than ${RULES.emailMax} characters.`,
             msgInvalid: `The message must be between ${RULES.messageMin} and ${RULES.messageMax} characters.`,
             eMailSent: 'Your message has been sent successfully.',
             eMailSending: 'Sending...',
@@ -668,7 +668,6 @@
                             Clear
                         </button>
                     </div>
-                    <div id="status_panel" class="form-status-panel">
                     </div>
                     <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off"
                         style="display:none">
@@ -700,6 +699,17 @@
                         </div>
                     </div>
                 </div>
+                <!-- ------------------------------------------------------- -->
+                <dialog id="msg_dialog" class="msg-dialog">
+                    <div class="msg_dialog_container">
+                        <div class="msg_dialog_header">Contacto</div>
+                        <div id="msg_dialog_content" class="msg-dialog-content"></div>
+                        <div class="msg_dialog_buttons">
+                            <button id="msg_dialog_close_btn" class="msg-dialog-close-btn" value="Close">Close</button>
+                        </div>
+                    </div>
+                </dialog>
+                <!-- ------------------------------------------------------- -->                
             </div>
         </section>
         <!-- --------------------------------------------------------------- -->

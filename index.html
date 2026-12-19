@@ -51,7 +51,7 @@
             messageMin: 5,
             messageMax: 512,
         };
-        
+
         const MAIL_MSGS = {
             nameInvalid: `Ingresá tu nombre (entre ${RULES.nameMin} y ${RULES.nameMax} caracteres).`,
             eMailInvalid: `Ingresá una dirección de correo con una longitud no mayor a ${RULES.emailMax}.`,
@@ -692,11 +692,11 @@
                             aria-label="Enviar mensaje de contacto">
                             Enviar
                         </button>
-                        <button id="reset_button" class="form-button reset" type="reset" aria-label="Limpiar el formulario">
+                        <button id="reset_button" class="form-button reset" type="reset"
+                            aria-label="Limpiar el formulario">
                             Limpiar
                         </button>
                     </div>
-                    <div id="status_panel" class="form-status-panel">
                     </div>
                     <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off"
                         style="display:none">
@@ -729,6 +729,17 @@
                         </div>
                     </div>
                 </div>
+                <!-- ------------------------------------------------------- -->
+                <dialog id="msg_dialog" class="msg-dialog">
+                    <div class="msg_dialog_container">
+                        <div class="msg_dialog_header">Contacto</div>
+                        <div id="msg_dialog_content" class="msg-dialog-content"></div>
+                        <div class="msg_dialog_buttons">
+                            <button id="msg_dialog_close_btn" class="msg-dialog-close-btn" value="Cerrar">Cerrar</button>
+                        </div>
+                    </div>
+                </dialog>
+                <!-- ------------------------------------------------------- -->
             </div>
         </section>
         <!-- --------------------------------------------------------------- -->

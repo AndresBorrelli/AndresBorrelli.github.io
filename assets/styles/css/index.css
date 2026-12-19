@@ -443,22 +443,6 @@ form .form-buttons-group .form-button {
 form .form-buttons-group .form-button:hover {
   box-shadow: rgba(0, 0, 0, 0.15) 2.4px 2.4px 3.2px;
 }
-form .form-status-panel {
-  padding: var(--sm-gap) var(--md-gap);
-  background-color: var(--red-000);
-  border-radius: var(--sm-br);
-  visibility: hidden;
-}
-form .form-status-panel.visible {
-  visibility: visible;
-}
-form .form-status-panel .form-status-message {
-  font-family: var(--content-font-family);
-  font-size: var(--md-font-size);
-  font-weight: var(--bold-font-weight);
-  color: var(--white-h20);
-  white-space: pre-line;
-}
 
 .media-display {
   position: fixed;
@@ -501,6 +485,67 @@ form .form-status-panel .form-status-message {
   border: 1px solid var(--gray-000);
   border-radius: var(--sm-br);
   padding: var(--xs-gap);
+}
+
+.msg-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(92vw, 540px);
+  max-height: 85vh;
+  border: 1px solid var(--red-000);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.msg-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+.msg-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.msg-dialog .msg_dialog_container {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+.msg-dialog .msg_dialog_header {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  background-color: var(--red-000);
+  color: var(--white-h20);
+  font-weight: 600;
+  box-sizing: border-box;
+}
+.msg-dialog .msg-dialog-content {
+  flex: 1 1 auto;
+  width: 100%;
+  padding: 1.25rem;
+  overflow-y: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.msg-dialog .msg_dialog_buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid #e5e7eb;
+  box-sizing: border-box;
+}
+.msg-dialog .msg_dialog_buttons .msg-dialog-close-btn {
+  padding: var(--sm-gap) var(--md-gap);
+  outline: 0;
+  border: 0;
+  border-radius: var(--xxs-br);
+  font-weight: var(--bold-font-weight);
+}
+.msg-dialog .msg_dialog_buttons .msg-dialog-close-btn:hover {
+  box-shadow: rgba(0, 0, 0, 0.15) 2.4px 2.4px 3.2px;
 }
 
 @keyframes show-brand-block {

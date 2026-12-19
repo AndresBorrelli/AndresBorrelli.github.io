@@ -52,21 +52,5 @@ form {
             }
         }
     }
-    .form-status-panel {
-        padding: var(--sm-gap) var(--md-gap);
-        background-color: var(--red-000);
-        border-radius: var(--sm-br);
-        visibility: hidden;
-        &.visible {
-            visibility: visible;
-        }
-        .form-status-message {
-            font-family: var(--content-font-family);
-            font-size: var(--md-font-size);
-            font-weight: var(--bold-font-weight);   
-            color: var(--white-h20);
-            white-space: pre-line;
-        }
-    }
 }
 //------------------------------------------------------------------------------
